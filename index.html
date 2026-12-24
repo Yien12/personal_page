@@ -53,6 +53,8 @@
     .ornament::before { content: "✧"; color: var(--gold-light); font-size: 16px; }
     .topline span:last-child { border: 1px solid rgba(201,173,120,.55); padding: 7px 12px; color: var(--gold-light); }
     header { position: relative; z-index: 1; margin: clamp(58px, 10vw, 94px) 0 48px; }
+    .profile-photo-wrap { width: 154px; height: 154px; margin: 0 0 34px; padding: 5px; border: 2px solid var(--gold-light); background: linear-gradient(135deg,#fff0c9,#9a743e 48%,#f6e4b5); box-shadow: 0 0 0 5px rgba(201,173,120,.10), 0 12px 36px rgba(0,0,0,.45), 0 0 28px rgba(201,173,120,.2); }
+    .profile-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: saturate(.82) contrast(1.04); }
     .eyebrow { color: var(--gold); font-size: 10px; letter-spacing: .38em; }
     h1 {
       margin: 22px 0 16px; font-family: "Noto Serif TC",serif;
@@ -102,6 +104,7 @@
         <span>EST. 2026</span>
       </div>
       <header>
+        <div class="profile-photo-wrap"><img class="profile-photo" src="https://raw.githubusercontent.com/Yien12/personal_page/main/profile.jpeg" alt="謝亦恩個人照片" /></div>
         <div class="eyebrow">A MOMENT TO INTRODUCE</div>
         <h1>謝亦恩</h1>
         <div class="subtitle">簡單認識我 · GET TO KNOW ME</div>
