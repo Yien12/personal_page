@@ -67,6 +67,44 @@
     @media (prefers-reduced-motion: reduce) {
       .meteor { animation: none; opacity: 0; }
     }
+    /* 黑金 Skeleton + Spinner 載入畫面 */
+    .page-loader {
+      position: fixed; inset: 0; z-index: 20; display: grid; place-items: center;
+      padding: 24px; background: rgba(8,8,7,.97);
+      transition: opacity .55s ease, visibility .55s ease;
+    }
+    .page-loader.is-hidden { opacity: 0; visibility: hidden; }
+    .loader-panel {
+      width: min(100%, 330px); padding: 30px 28px;
+      border: 1px solid rgba(201,173,120,.55);
+      background: linear-gradient(145deg, rgba(31,29,24,.98), rgba(13,13,12,.98));
+      box-shadow: 0 18px 65px rgba(0,0,0,.55), 0 0 28px rgba(201,173,120,.1);
+      text-align: center;
+    }
+    .loader-mark {
+      display: flex; justify-content: center; align-items: center; gap: 12px;
+      margin-bottom: 22px; color: var(--gold-light);
+    }
+    .loader-mark [data-lucide="loader"] { width: 27px; height: 27px; animation: loader-spin 1.15s linear infinite; }
+    .loader-mark [data-lucide="refresh-cw"] { width: 15px; height: 15px; opacity: .75; animation: loader-spin 2.4s linear infinite reverse; }
+    @keyframes loader-spin { to { transform: rotate(360deg); } }
+    .loader-title { margin-bottom: 20px; color: var(--gold-light); font-size: 10px; letter-spacing: .32em; }
+    .skeleton { position: relative; overflow: hidden; border-radius: 3px; background: rgba(201,173,120,.12); }
+    .skeleton::after {
+      content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(229,212,173,.2), transparent);
+      animation: skeleton-shimmer 1.45s ease-in-out infinite;
+    }
+    @keyframes skeleton-shimmer { to { transform: translateX(100%); } }
+    .skeleton-avatar { width: 66px; height: 66px; margin: 0 auto 18px; border: 1px solid rgba(201,173,120,.35); border-radius: 50%; }
+    .skeleton-line { height: 8px; margin: 10px auto; }
+    .skeleton-line.long { width: 72%; }
+    .skeleton-line.short { width: 43%; }
+    .loader-caption { margin-top: 20px; color: var(--muted); font-size: 8px; letter-spacing: .2em; }
+    @media (prefers-reduced-motion: reduce) {
+      .page-loader, .skeleton::after { transition: none; animation: none; }
+      .loader-mark [data-lucide] { animation: none; }
+    }
     .shell {
       position: relative; z-index: 1;
       width: min(100%, 790px); padding: 7px;
@@ -154,6 +192,16 @@
   </style>
 </head>
 <body>
+  <div class="page-loader" id="pageLoader" role="status" aria-label="頁面載入中">
+    <div class="loader-panel">
+      <div class="loader-mark"><i data-lucide="loader"></i><i data-lucide="refresh-cw"></i></div>
+      <div class="loader-title">LOADING PROFILE</div>
+      <div class="skeleton skeleton-avatar"></div>
+      <div class="skeleton skeleton-line long"></div>
+      <div class="skeleton skeleton-line short"></div>
+      <div class="loader-caption">PLEASE WAIT A MOMENT</div>
+    </div>
+  </div>
   <div class="meteor-field" aria-hidden="true">
     <span class="meteor"></span>
     <span class="meteor"></span>
@@ -199,5 +247,14 @@
       <footer>© 2026 YI-EN HSIEH · PERSONAL ARCHIVE</footer>
     </main>
   </div>
+  <script>
+    if (window.lucide) lucide.createIcons();
+    const pageLoader = document.getElementById("pageLoader");
+    const hidePageLoader = () => {
+      window.setTimeout(() => pageLoader && pageLoader.classList.add("is-hidden"), 850);
+    };
+    if (document.readyState === "complete") hidePageLoader();
+    else window.addEventListener("load", hidePageLoader, { once: true });
+  </script>
 </body>
 </html>
