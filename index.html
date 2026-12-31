@@ -22,6 +22,7 @@
     }
     * { box-sizing: border-box; }
     body {
+      position: relative;
       margin: 0; min-height: 100vh; display: grid; place-items: center;
       padding: 48px 20px; color: var(--text);
       font-family: "Manrope", "Noto Serif TC", sans-serif;
@@ -30,7 +31,18 @@
         radial-gradient(ellipse at 50% 100%, rgba(121,90,44,.12), transparent 45%),
         linear-gradient(135deg, #14130f, #080807 72%);
     }
+    body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    body::before {
+      background-image: radial-gradient(1.5px 1.5px at 8% 17%, rgba(245,220,166,.95) 98%, transparent), radial-gradient(1px 1px at 23% 72%, rgba(229,212,173,.8) 98%, transparent), radial-gradient(2px 2px at 42% 28%, rgba(245,220,166,.72) 98%, transparent), radial-gradient(1px 1px at 67% 14%, rgba(229,212,173,.9) 98%, transparent), radial-gradient(1.5px 1.5px at 83% 63%, rgba(245,220,166,.8) 98%, transparent), radial-gradient(1px 1px at 94% 36%, rgba(229,212,173,.85) 98%, transparent), radial-gradient(1px 1px at 56% 88%, rgba(229,212,173,.75) 98%, transparent);
+      background-size: 420px 360px; opacity: .7; animation: stars-twinkle 4.5s ease-in-out infinite alternate;
+    }
+    body::after {
+      background-image: radial-gradient(1px 1px at 15% 48%, rgba(255,231,184,.85) 98%, transparent), radial-gradient(1.5px 1.5px at 35% 9%, rgba(229,212,173,.7) 98%, transparent), radial-gradient(1px 1px at 74% 82%, rgba(255,231,184,.9) 98%, transparent), radial-gradient(1px 1px at 91% 22%, rgba(229,212,173,.7) 98%, transparent);
+      background-size: 530px 440px; opacity: .55; animation: stars-twinkle 6s ease-in-out 1s infinite alternate-reverse;
+    }
+    @keyframes stars-twinkle { from { opacity: .28; } to { opacity: .9; } }
     .shell {
+      position: relative; z-index: 1;
       width: min(100%, 790px); padding: 7px;
       background: linear-gradient(125deg, #fff0c9 0%, #b18a4c 12%, #f8e6b8 25%, #8c6835 42%, #e8cf98 58%, #9a743e 75%, #f6e4b5 90%, #a17a40 100%);
       box-shadow: 0 35px 110px rgba(0,0,0,.62), 0 0 34px rgba(201,173,120,.13);
