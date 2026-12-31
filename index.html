@@ -35,13 +35,13 @@
     body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; }
     body::before {
       background-image: radial-gradient(2px 2px at 8% 17%, rgba(255,218,143,.98) 98%, transparent), radial-gradient(1.5px 1.5px at 23% 72%, rgba(255,225,165,.95) 98%, transparent), radial-gradient(2.5px 2.5px at 42% 28%, rgba(255,218,143,.92) 98%, transparent), radial-gradient(1.5px 1.5px at 67% 14%, rgba(255,225,165,.98) 98%, transparent), radial-gradient(2px 2px at 83% 63%, rgba(255,218,143,.95) 98%, transparent), radial-gradient(1.5px 1.5px at 94% 36%, rgba(255,225,165,.95) 98%, transparent), radial-gradient(2px 2px at 56% 88%, rgba(255,225,165,.9) 98%, transparent), radial-gradient(1.5px 1.5px at 12% 88%, rgba(255,218,143,.95) 98%, transparent), radial-gradient(2px 2px at 31% 43%, rgba(255,225,165,.9) 98%, transparent), radial-gradient(1.5px 1.5px at 49% 61%, rgba(255,218,143,.95) 98%, transparent), radial-gradient(2px 2px at 76% 39%, rgba(255,225,165,.95) 98%, transparent), radial-gradient(1.5px 1.5px at 89% 91%, rgba(255,218,143,.95) 98%, transparent);
-      background-size: 300px 260px; opacity: .95; animation: stars-twinkle 3.8s ease-in-out infinite alternate;
+      background-size: 300px 260px; opacity: .95; animation: stars-twinkle 2.7s ease-in-out infinite;
     }
     body::after {
       background-image: radial-gradient(2px 2px at 15% 48%, rgba(255,222,158,.98) 98%, transparent), radial-gradient(1.5px 1.5px at 35% 9%, rgba(255,231,184,.9) 98%, transparent), radial-gradient(2px 2px at 74% 82%, rgba(255,222,158,.95) 98%, transparent), radial-gradient(1.5px 1.5px at 91% 22%, rgba(255,231,184,.9) 98%, transparent), radial-gradient(1.5px 1.5px at 4% 57%, rgba(255,222,158,.9) 98%, transparent), radial-gradient(2px 2px at 28% 94%, rgba(255,231,184,.95) 98%, transparent), radial-gradient(1.5px 1.5px at 61% 5%, rgba(255,222,158,.9) 98%, transparent), radial-gradient(2px 2px at 97% 74%, rgba(255,231,184,.95) 98%, transparent), radial-gradient(1.5px 1.5px at 52% 36%, rgba(255,222,158,.9) 98%, transparent);
-      background-size: 360px 310px; opacity: .85; animation: stars-twinkle 5s ease-in-out 1s infinite alternate-reverse;
+      background-size: 360px 310px; opacity: .85; animation: stars-twinkle 3.9s ease-in-out -1.4s infinite reverse;
     }
-    @keyframes stars-twinkle { from { opacity: .28; } to { opacity: .9; } }
+    @keyframes stars-twinkle {\n      0%, 100% { opacity: .22; filter: brightness(.7) drop-shadow(0 0 0 rgba(255,222,158,0)); }\n      45% { opacity: .72; filter: brightness(1.35) drop-shadow(0 0 2px rgba(255,222,158,.45)); }\n      58% { opacity: 1; filter: brightness(2.2) drop-shadow(0 0 7px rgba(255,222,158,.9)); }\n      72% { opacity: .55; filter: brightness(1.1) drop-shadow(0 0 1px rgba(255,222,158,.25)); }\n    }\n    @media (prefers-reduced-motion: reduce) {\n      body::before, body::after { animation: none; opacity: .85; }\n    }
     .shell {
       position: relative; z-index: 1;
       width: min(100%, 790px); padding: 7px;
