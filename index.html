@@ -104,7 +104,9 @@
       border: 2px solid rgba(201,173,120,.58); outline: 1px solid rgba(229,212,173,.12); outline-offset: -7px; background: linear-gradient(145deg,rgba(201,173,120,.12),rgba(255,255,255,.012)); box-shadow: inset 0 0 24px rgba(201,173,120,.045), 0 8px 24px rgba(0,0,0,.18);
       transition: border-color .25s, transform .25s;
     }
-    .card::after { content: "✧"; position: absolute; right: 18px; top: 14px; color: rgba(229,212,173,.7); font-size: 14px; }\n    .card:hover { border-color: rgba(255,239,199,.95); transform: translateY(-4px); box-shadow: inset 0 0 34px rgba(201,173,120,.1), 0 16px 36px rgba(0,0,0,.32); }
+    .card { position: relative; }
+    .card::after { content: "✧"; position: absolute; right: 18px; top: 14px; color: rgba(229,212,173,.7); font-size: 14px; }
+    .card:hover { border-color: rgba(255,239,199,.95); transform: translateY(-4px); box-shadow: inset 0 0 34px rgba(201,173,120,.1), 0 16px 36px rgba(0,0,0,.32); }
     .card small { display: block; margin-bottom: 24px; color: var(--gold); font-size: 9px; letter-spacing: .22em; }
     .card strong { font-family: "Noto Serif TC",serif; font-size: 19px; font-weight: 400; letter-spacing: .1em; }
     .social {
@@ -128,7 +130,8 @@
 <body>
   <div class="shell">
     <main>
-      <div class="quote">人生只有一字，名為懶</div>\n      <div class="topline">
+      <div class="quote">人生只有一字，名為懶</div>
+      <div class="topline">
         <span class="ornament">PERSONAL PROFILE</span>
         <span>EST. 2026</span>
       </div>
