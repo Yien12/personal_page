@@ -175,13 +175,13 @@
       100% { opacity: 1; transform: rotate(0deg) scale(1); }
     }
     .topline {
-      display: flex; justify-content: space-between; gap: 16px;
+      display: flex; justify-content: flex-start; gap: 16px;
+      position: absolute; top: 38px; left: 42px; z-index: 3;
       color: var(--gold); font: 10px "Manrope",sans-serif;
       letter-spacing: .28em; text-transform: uppercase;
     }
     .ornament { display: flex; align-items: center; gap: 10px; }
     .ornament::before { content: "✧"; color: var(--gold-light); font-size: 16px; }
-    .topline span:last-child { border: 1px solid rgba(201,173,120,.55); padding: 7px 12px; color: var(--gold-light); }
     header { position: relative; z-index: 1; margin: clamp(58px, 10vw, 94px) 0 48px; }
     .profile-photo-wrap { width: clamp(190px, 32vw, 240px); aspect-ratio: 1; margin: 0 auto 38px; padding: 7px; border: 3px solid var(--gold-light); border-radius: 50%; background: linear-gradient(135deg,#fff0c9,#9a743e 48%,#f6e4b5); box-shadow: 0 0 0 6px rgba(201,173,120,.12), 0 14px 42px rgba(0,0,0,.5), 0 0 34px rgba(201,173,120,.26); }
     .profile-photo { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center; filter: saturate(.82) contrast(1.04); }
@@ -225,7 +225,7 @@
     @media (max-width: 540px) {
       .cards { grid-template-columns: 1fr; }
       .card { min-height: 112px; }
-      .topline { font-size: 8px; }
+      .topline { top: 30px; left: 30px; font-size: 8px; }
     }
   </style>
 </head>
@@ -283,7 +283,6 @@
       <div class="quote">人生只有一字，名為懶</div>
       <div class="topline">
         <span class="ornament"><i data-lucide="user-round"></i>PERSONAL PROFILE</span>
-        <span>EST. 2026</span>
       </div>
       <header>
         <div class="profile-photo-wrap"><img class="profile-photo" src="https://raw.githubusercontent.com/Yien12/personal_page/main/profile.jpeg" alt="謝亦恩個人照片" /></div>
