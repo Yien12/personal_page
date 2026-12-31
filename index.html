@@ -32,52 +32,52 @@
         radial-gradient(ellipse at 50% 100%, rgba(121,90,44,.12), transparent 45%),
         linear-gradient(135deg, #14130f, #080807 72%);
     }
-    /* 金色流星雨：多方向、分層、連續滑過畫面 */
+    /* 右上至左下的金色流星雨 */
     .meteor-field {
       position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
       contain: strict;
     }
     .meteor {
       position: absolute; left: var(--x); top: var(--y);
-      width: var(--length, 120px); height: var(--thickness, 2px);
+      width: var(--length, 145px); height: var(--thickness, 2px);
       border-radius: 999px; opacity: 0;
-      transform: rotate(var(--angle, 135deg));
+      transform: rotate(135deg) scaleX(.35);
       transform-origin: left center;
-      background: linear-gradient(90deg, transparent 0%, rgba(201,173,120,.08) 22%, rgba(255,211,132,.45) 68%, #fff4d2 100%);
-      filter: drop-shadow(0 0 3px rgba(255,211,132,.9)) drop-shadow(0 0 9px rgba(224,169,83,.55));
-      animation: meteor-sweep var(--duration, 5s) linear var(--delay, 0s) infinite;
+      background: linear-gradient(90deg, transparent 0%, rgba(201,173,120,.06) 18%, rgba(255,211,132,.35) 62%, #fff5d9 100%);
+      filter: drop-shadow(0 0 3px rgba(255,211,132,.95)) drop-shadow(0 0 9px rgba(224,169,83,.62));
+      animation: meteor-shower var(--duration, 4.8s) linear var(--delay, 0s) infinite;
       will-change: transform, opacity;
     }
     .meteor::after {
       content: ""; position: absolute; right: -2px; top: 50%;
       width: var(--head, 4px); height: var(--head, 4px); border-radius: 50%;
       transform: translateY(-50%); background: #fff9e8;
-      box-shadow: 0 0 7px 3px rgba(255,224,164,.85), 0 0 18px 6px rgba(255,190,86,.42);
+      box-shadow: 0 0 7px 3px rgba(255,224,164,.9), 0 0 18px 6px rgba(255,190,86,.45);
     }
-    @keyframes meteor-sweep {
-      0% { opacity: 0; transform: translate3d(0,0,0) rotate(var(--angle, 135deg)) scaleX(.35); }
-      8% { opacity: var(--peak, .95); transform: translate3d(0,0,0) rotate(var(--angle, 135deg)) scaleX(1); }
-      68% { opacity: var(--peak, .95); }
-      100% { opacity: 0; transform: translate3d(var(--dx, -75vw), var(--dy, 85vh), 0) rotate(var(--angle, 135deg)) scaleX(.7); }
+    @keyframes meteor-shower {
+      0% { opacity: 0; transform: translate3d(0,0,0) rotate(135deg) scaleX(.35); }
+      7% { opacity: var(--peak, .9); transform: translate3d(0,0,0) rotate(135deg) scaleX(1); }
+      78% { opacity: var(--peak, .9); }
+      100% { opacity: 0; transform: translate3d(var(--dx, -115vw), var(--dy, 90vh), 0) rotate(135deg) scaleX(.72); }
     }
-    .meteor:nth-child(1)  { --x: 12%; --y: -12%; --length: 155px; --duration: 5.4s; --delay: -1s; --dx: 75vw; --dy: 105vh; --angle: 135deg; }
-    .meteor:nth-child(2)  { --x: 42%; --y: -18%; --length: 105px; --duration: 6.8s; --delay: -4s; --dx: 65vw; --dy: 100vh; --angle: 132deg; --peak: .72; }
-    .meteor:nth-child(3)  { --x: 78%; --y: -8%; --length: 190px; --duration: 5.9s; --delay: -2.7s; --dx: 45vw; --dy: 110vh; --angle: 138deg; }
-    .meteor:nth-child(4)  { --x: 105%; --y: 8%; --length: 125px; --duration: 7.2s; --delay: -5s; --dx: -105vw; --dy: 80vh; --angle: 145deg; --peak: .8; }
-    .meteor:nth-child(5)  { --x: 95%; --y: 38%; --length: 165px; --duration: 6.2s; --delay: -3.3s; --dx: -100vw; --dy: 55vh; --angle: 150deg; }
-    .meteor:nth-child(6)  { --x: -8%; --y: 15%; --length: 95px; --duration: 7.7s; --delay: -6s; --dx: 95vw; --dy: 90vh; --angle: 132deg; --peak: .65; }
-    .meteor:nth-child(7)  { --x: 22%; --y: 28%; --length: 135px; --duration: 5.7s; --delay: -2s; --dx: 75vw; --dy: 75vh; --angle: 138deg; }
-    .meteor:nth-child(8)  { --x: 68%; --y: 20%; --length: 115px; --duration: 8.1s; --delay: -7s; --dx: 50vw; --dy: 90vh; --angle: 133deg; --peak: .7; }
-    .meteor:nth-child(9)  { --x: 110%; --y: 58%; --length: 180px; --duration: 6.5s; --delay: -1.5s; --dx: -115vw; --dy: 38vh; --angle: 155deg; }
-    .meteor:nth-child(10) { --x: 5%; --y: 70%; --length: 120px; --duration: 7.4s; --delay: -5.2s; --dx: 100vw; --dy: 40vh; --angle: 140deg; --peak: .75; }
-    .meteor:nth-child(11) { --x: 48%; --y: 88%; --length: 145px; --duration: 6.1s; --delay: -3.8s; --dx: 60vw; --dy: -95vh; --angle: 35deg; }
-    .meteor:nth-child(12) { --x: 88%; --y: 105%; --length: 100px; --duration: 8.4s; --delay: -6.5s; --dx: -85vw; --dy: -100vh; --angle: 40deg; --peak: .65; }
-    .meteor:nth-child(13) { --x: 32%; --y: -5%; --length: 75px; --duration: 4.9s; --delay: -2.4s; --dx: 58vw; --dy: 88vh; --angle: 136deg; --thickness: 1px; --head: 3px; }
-    .meteor:nth-child(14) { --x: 62%; --y: 5%; --length: 85px; --duration: 7.9s; --delay: -4.6s; --dx: 55vw; --dy: 90vh; --angle: 137deg; --thickness: 1px; --head: 3px; }
-    .meteor:nth-child(15) { --x: 102%; --y: 82%; --length: 135px; --duration: 5.6s; --delay: -1.8s; --dx: -105vw; --dy: -55vh; --angle: 32deg; }
-    .meteor:nth-child(16) { --x: 18%; --y: 108%; --length: 115px; --duration: 7.1s; --delay: -5.8s; --dx: 70vw; --dy: -100vh; --angle: 38deg; --peak: .72; }
-    .meteor:nth-child(17) { --x: 56%; --y: 48%; --length: 90px; --duration: 8.6s; --delay: -7.4s; --dx: 42vw; --dy: 70vh; --angle: 136deg; --thickness: 1px; --head: 3px; --peak: .6; }
-    .meteor:nth-child(18) { --x: -5%; --y: 48%; --length: 160px; --duration: 6.7s; --delay: -3.1s; --dx: 105vw; --dy: 55vh; --angle: 140deg; }
+    .meteor:nth-child(1)  { --x: 108%; --y: -18%; --length: 175px; --duration: 4.4s; --delay: -1.2s; --dx: -145vw; --dy: 105vh; }
+    .meteor:nth-child(2)  { --x: 82%; --y: -12%; --length: 120px; --duration: 5.7s; --delay: -3.4s; --dx: -125vw; --dy: 92vh; --peak: .7; }
+    .meteor:nth-child(3)  { --x: 115%; --y: 12%; --length: 205px; --duration: 4.9s; --delay: -2.1s; --dx: -150vw; --dy: 105vh; }
+    .meteor:nth-child(4)  { --x: 72%; --y: -8%; --length: 95px; --duration: 6.2s; --delay: -4.8s; --dx: -115vw; --dy: 90vh; --peak: .62; --thickness: 1px; --head: 3px; }
+    .meteor:nth-child(5)  { --x: 104%; --y: 28%; --length: 155px; --duration: 5.2s; --delay: -2.8s; --dx: -145vw; --dy: 100vh; }
+    .meteor:nth-child(6)  { --x: 88%; --y: 18%; --length: 130px; --duration: 6.8s; --delay: -5.5s; --dx: -130vw; --dy: 95vh; --peak: .72; }
+    .meteor:nth-child(7)  { --x: 118%; --y: 42%; --length: 185px; --duration: 4.6s; --delay: -1.8s; --dx: -155vw; --dy: 95vh; }
+    .meteor:nth-child(8)  { --x: 68%; --y: 8%; --length: 110px; --duration: 7.1s; --delay: -6s; --dx: -120vw; --dy: 92vh; --peak: .58; --thickness: 1px; --head: 3px; }
+    .meteor:nth-child(9)  { --x: 110%; --y: 58%; --length: 165px; --duration: 5.5s; --delay: -3.7s; --dx: -150vw; --dy: 90vh; }
+    .meteor:nth-child(10) { --x: 92%; --y: 35%; --length: 125px; --duration: 6.4s; --delay: -4.1s; --dx: -135vw; --dy: 92vh; --peak: .68; }
+    .meteor:nth-child(11) { --x: 120%; --y: 72%; --length: 195px; --duration: 5s; --delay: -2.5s; --dx: -160vw; --dy: 82vh; }
+    .meteor:nth-child(12) { --x: 76%; --y: 48%; --length: 100px; --duration: 7.4s; --delay: -6.5s; --dx: -125vw; --dy: 88vh; --peak: .6; --thickness: 1px; --head: 3px; }
+    .meteor:nth-child(13) { --x: 105%; --y: 88%; --length: 145px; --duration: 5.8s; --delay: -3.1s; --dx: -145vw; --dy: 65vh; }
+    .meteor:nth-child(14) { --x: 95%; --y: -22%; --length: 80px; --duration: 4.1s; --delay: -1.9s; --dx: -120vw; --dy: 105vh; --peak: .64; --thickness: 1px; --head: 3px; }
+    .meteor:nth-child(15) { --x: 112%; --y: 2%; --length: 135px; --duration: 6s; --delay: -4.4s; --dx: -150vw; --dy: 105vh; }
+    .meteor:nth-child(16) { --x: 84%; --y: 65%; --length: 115px; --duration: 7.6s; --delay: -6.8s; --dx: -135vw; --dy: 80vh; --peak: .65; }
+    .meteor:nth-child(17) { --x: 118%; --y: 52%; --length: 90px; --duration: 4.7s; --delay: -2.9s; --dx: -155vw; --dy: 90vh; --peak: .62; --thickness: 1px; --head: 3px; }
+    .meteor:nth-child(18) { --x: 100%; --y: 105%; --length: 160px; --duration: 6.6s; --delay: -5.1s; --dx: -145vw; --dy: 45vh; }
     @media (prefers-reduced-motion: reduce) {
       .meteor { animation: none; opacity: 0; }
     }
