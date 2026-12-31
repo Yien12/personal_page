@@ -166,8 +166,9 @@
       transform-origin: center center;
       backface-visibility: hidden;
       will-change: transform, opacity;
-      animation: rotate-center 1.15s cubic-bezier(.22,.68,0,1.12) .18s both;
+      animation: none;
     }
+    body.motto-start .quote { animation: rotate-center 1.15s cubic-bezier(.22,.68,0,1.12) both; }
     @keyframes rotate-center {
       0% { opacity: 0; transform: rotate(-180deg) scale(.72); }
       65% { opacity: 1; transform: rotate(12deg) scale(1.04); }
@@ -319,7 +320,10 @@
     if (window.lucide) lucide.createIcons();
     const pageLoader = document.getElementById("pageLoader");
     const hidePageLoader = () => {
-      window.setTimeout(() => pageLoader && pageLoader.classList.add("is-hidden"), 850);
+      window.setTimeout(() => {
+        if (pageLoader) pageLoader.classList.add("is-hidden");
+        window.setTimeout(() => document.body.classList.add("motto-start"), 550);
+      }, 850);
     };
     if (document.readyState === "complete") hidePageLoader();
     else window.addEventListener("load", hidePageLoader, { once: true });
