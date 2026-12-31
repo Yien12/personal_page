@@ -163,11 +163,15 @@
       letter-spacing: .12em;
       text-align: center;
       text-shadow: 0 0 18px rgba(229,212,173,.25);
-      animation: rotate-center .6s ease-in-out both;
+      transform-origin: center center;
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+      animation: rotate-center 1.15s cubic-bezier(.22,.68,0,1.12) .18s both;
     }
     @keyframes rotate-center {
-      0% { transform: rotate(0); }
-      100% { transform: rotate(360deg); }
+      0% { opacity: 0; transform: rotate(-180deg) scale(.72); }
+      65% { opacity: 1; transform: rotate(12deg) scale(1.04); }
+      100% { opacity: 1; transform: rotate(0deg) scale(1); }
     }
     .topline {
       display: flex; justify-content: space-between; gap: 16px;
