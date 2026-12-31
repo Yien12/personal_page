@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
       color-scheme: dark;
@@ -55,7 +56,7 @@
       box-shadow: inset 0 0 0 1px rgba(201,173,120,.12), inset 0 0 65px rgba(201,173,120,.035);
     }
     main::before { content: "✦  ·  ✧"; position: absolute; z-index: 2; top: 25px; right: 34px; color: var(--gold-light); font-size: 17px; letter-spacing: .5em; text-shadow: 0 0 18px rgba(229,212,173,.65); }
-    main::after { content: "Y"; position: absolute; right: 4%; top: 2%; color: rgba(201,173,120,.065); font: 300 clamp(190px, 37vw, 330px)/1 Georgia,serif; pointer-events: none; }
+
 
     .quote {
       margin: 34px auto 0;
@@ -132,7 +133,7 @@
     <main>
       <div class="quote">人生只有一字，名為懶</div>
       <div class="topline">
-        <span class="ornament">PERSONAL PROFILE</span>
+        <span class="ornament"><i data-lucide="user-round"></i>PERSONAL PROFILE</span>
         <span>EST. 2026</span>
       </div>
       <header>
@@ -146,11 +147,11 @@
         <h2 class="section-head" id="profile">01 <span>ABOUT ME</span></h2>
         <div class="cards">
           <div class="card">
-            <small>INTERESTS / 興趣</small>
+            <small><i data-lucide="moon"></i><i data-lucide="gamepad-2"></i>INTERESTS / 興趣</small>
             <strong>睡覺、打電動</strong>
           </div>
           <div class="card">
-            <small>SPECIALTY / 專長</small>
+            <small><i data-lucide="heart"></i>SPECIALTY / 專長</small>
             <strong>活著</strong>
           </div>
         </div>
