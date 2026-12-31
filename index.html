@@ -32,16 +32,41 @@
         radial-gradient(ellipse at 50% 100%, rgba(121,90,44,.12), transparent 45%),
         linear-gradient(135deg, #14130f, #080807 72%);
     }
-    body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-    body::before {
-      background-image: radial-gradient(2px 2px at 8% 17%, rgba(255,218,143,.98) 98%, transparent), radial-gradient(1.5px 1.5px at 23% 72%, rgba(255,225,165,.95) 98%, transparent), radial-gradient(2.5px 2.5px at 42% 28%, rgba(255,218,143,.92) 98%, transparent), radial-gradient(1.5px 1.5px at 67% 14%, rgba(255,225,165,.98) 98%, transparent), radial-gradient(2px 2px at 83% 63%, rgba(255,218,143,.95) 98%, transparent), radial-gradient(1.5px 1.5px at 94% 36%, rgba(255,225,165,.95) 98%, transparent), radial-gradient(2px 2px at 56% 88%, rgba(255,225,165,.9) 98%, transparent), radial-gradient(1.5px 1.5px at 12% 88%, rgba(255,218,143,.95) 98%, transparent), radial-gradient(2px 2px at 31% 43%, rgba(255,225,165,.9) 98%, transparent), radial-gradient(1.5px 1.5px at 49% 61%, rgba(255,218,143,.95) 98%, transparent), radial-gradient(2px 2px at 76% 39%, rgba(255,225,165,.95) 98%, transparent), radial-gradient(1.5px 1.5px at 89% 91%, rgba(255,218,143,.95) 98%, transparent);
-      background-size: 300px 260px; opacity: .95; animation: stars-twinkle 2.7s ease-in-out infinite;
+    /* 金色流星背景：多組流星以不同速度、方向與延遲穿過畫面 */
+    .meteor-field {
+      position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+      contain: strict;
     }
-    body::after {
-      background-image: radial-gradient(2px 2px at 15% 48%, rgba(255,222,158,.98) 98%, transparent), radial-gradient(1.5px 1.5px at 35% 9%, rgba(255,231,184,.9) 98%, transparent), radial-gradient(2px 2px at 74% 82%, rgba(255,222,158,.95) 98%, transparent), radial-gradient(1.5px 1.5px at 91% 22%, rgba(255,231,184,.9) 98%, transparent), radial-gradient(1.5px 1.5px at 4% 57%, rgba(255,222,158,.9) 98%, transparent), radial-gradient(2px 2px at 28% 94%, rgba(255,231,184,.95) 98%, transparent), radial-gradient(1.5px 1.5px at 61% 5%, rgba(255,222,158,.9) 98%, transparent), radial-gradient(2px 2px at 97% 74%, rgba(255,231,184,.95) 98%, transparent), radial-gradient(1.5px 1.5px at 52% 36%, rgba(255,222,158,.9) 98%, transparent);
-      background-size: 360px 310px; opacity: .85; animation: stars-twinkle 3.9s ease-in-out -1.4s infinite reverse;
+    .meteor {
+      position: absolute; top: -15vh; left: var(--x);
+      width: var(--length, 150px); height: 2px;
+      opacity: 0;
+      transform: rotate(var(--angle, 135deg));
+      transform-origin: left center;
+      background: linear-gradient(90deg, transparent, rgba(255,220,150,.18) 35%, rgba(255,224,164,.95) 82%, #fff8df);
+      filter: drop-shadow(0 0 4px rgba(255,205,116,.9)) drop-shadow(0 0 10px rgba(255,194,91,.48));
+      animation: meteor-flight var(--duration, 5s) linear var(--delay, 0s) infinite;
+      will-change: transform, opacity;
     }
-    @keyframes stars-twinkle {\n      0%, 100% { opacity: .22; filter: brightness(.7) drop-shadow(0 0 0 rgba(255,222,158,0)); }\n      45% { opacity: .72; filter: brightness(1.35) drop-shadow(0 0 2px rgba(255,222,158,.45)); }\n      58% { opacity: 1; filter: brightness(2.2) drop-shadow(0 0 7px rgba(255,222,158,.9)); }\n      72% { opacity: .55; filter: brightness(1.1) drop-shadow(0 0 1px rgba(255,222,158,.25)); }\n    }\n    @media (prefers-reduced-motion: reduce) {\n      body::before, body::after { animation: none; opacity: .85; }\n    }
+    .meteor::after {
+      content: ""; position: absolute; right: -2px; top: 50%; width: 5px; height: 5px;
+      border-radius: 50%; transform: translateY(-50%);
+      background: #fff8df; box-shadow: 0 0 8px 3px rgba(255,222,158,.8), 0 0 18px 6px rgba(255,190,86,.35);
+    }
+    @keyframes meteor-flight {
+      0% { opacity: 0; transform: translate3d(0,0,0) rotate(var(--angle, 135deg)); }
+      5% { opacity: .95; }
+      72% { opacity: .8; }
+      100% { opacity: 0; transform: translate3d(var(--travel-x, 110vw), var(--travel-y, 110vh), 0) rotate(var(--angle, 135deg)); }
+    }
+    .meteor:nth-child(1) { --x: 8%; --length: 145px; --duration: 5.8s; --delay: -2s; --travel-x: 115vw; --travel-y: 100vh; }
+    .meteor:nth-child(2) { --x: 28%; --length: 110px; --duration: 7.2s; --delay: -5s; --travel-x: 105vw; --travel-y: 95vh; }
+    .meteor:nth-child(3) { --x: 53%; --length: 175px; --duration: 6.4s; --delay: -3.5s; --travel-x: 110vw; --travel-y: 100vh; }
+    .meteor:nth-child(4) { --x: 76%; --length: 125px; --duration: 8s; --delay: -6s; --travel-x: 100vw; --travel-y: 90vh; }
+    .meteor:nth-child(5) { --x: 92%; --length: 155px; --duration: 6.9s; --delay: -1s; --travel-x: 105vw; --travel-y: 100vh; }
+    @media (prefers-reduced-motion: reduce) {
+      .meteor { animation: none; opacity: 0; }
+    }
     .shell {
       position: relative; z-index: 1;
       width: min(100%, 790px); padding: 7px;
@@ -129,6 +154,13 @@
   </style>
 </head>
 <body>
+  <div class="meteor-field" aria-hidden="true">
+    <span class="meteor"></span>
+    <span class="meteor"></span>
+    <span class="meteor"></span>
+    <span class="meteor"></span>
+    <span class="meteor"></span>
+  </div>
   <div class="shell">
     <main>
       <div class="quote">人生只有一字，名為懶</div>
