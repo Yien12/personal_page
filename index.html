@@ -44,6 +44,22 @@
     }
     main::before { content: "✦  ·  ✧"; position: absolute; z-index: 2; top: 25px; right: 34px; color: var(--gold-light); font-size: 17px; letter-spacing: .5em; text-shadow: 0 0 18px rgba(229,212,173,.65); }
     main::after { content: "Y"; position: absolute; right: 4%; top: 2%; color: rgba(201,173,120,.065); font: 300 clamp(190px, 37vw, 330px)/1 Georgia,serif; pointer-events: none; }
+
+    .quote {
+      margin: 34px auto 0;
+      color: var(--gold-light);
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(18px, 3.5vw, 25px);
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-align: center;
+      text-shadow: 0 0 18px rgba(229,212,173,.25);
+      animation: rotate-center .6s ease-in-out both;
+    }
+    @keyframes rotate-center {
+      0% { transform: rotate(0); }
+      100% { transform: rotate(360deg); }
+    }
     .topline {
       display: flex; justify-content: space-between; gap: 16px;
       color: var(--gold); font: 10px "Manrope",sans-serif;
@@ -100,7 +116,7 @@
 <body>
   <div class="shell">
     <main>
-      <div class="topline">
+      <div class="quote">人生只有一字，名為懶</div>\n      <div class="topline">
         <span class="ornament">PERSONAL PROFILE</span>
         <span>EST. 2026</span>
       </div>
